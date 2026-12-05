@@ -1,5 +1,17 @@
 # 更新记录
 
+## 0.3.4 — 2026-12-06
+
+**账号行显示昵称，而不是 uid 截断**
+
+- `usage()` 的 `user` 之前取 `auth.uid`，magpie 账号行标题因此显示成 `001ac4…` 这样的 uid 截断
+- `src/login.mjs` 早已把 `accountId` 设为昵称（`meta?.user_info?.open_info?.nickname || "ima.copilot"`），
+  而 `usage()` 没有用它；改为 `user: String(auth.accountId || auth.uid || "")`
+- `auth.uid` 本身不动 —— `auth.refresh` 拿它当 `user_id`，改了会破坏续期
+- 测试：有 `accountId` 时显示昵称、没有时回落到 uid，两条都覆盖
+
+> 起因：issue #3 由 @rwrw718 报告并给出修法建议。
+
 ## 0.3.3 — 2026-11-04
 
 **出站 UA 全部换成官方客户端 UA（同步脚手架 0.3.10 的坑表第 38 条）**

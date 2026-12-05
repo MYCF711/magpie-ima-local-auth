@@ -417,7 +417,7 @@ export const ImaLocalAuthPlugin = async ({ client } = {}) => {
           const amount = b.display_amount ?? b.balance ?? b.display_activity_amount ?? 0
           return {
             plan: "ima",
-            user: String(auth.uid || ""),
+            user: String(auth.accountId || auth.uid || ""),
             balance: `${amount} 算力`,
             windows: [],
           }
